@@ -183,7 +183,7 @@ class Sudoku:
     _empty_cell_value = None # type: None
     __difficulty = None # type: float
 
-    def __init__(self, width = 3, height = None, board = None, difficulty = None, seed = randrange(sys.maxsize)):
+    def __init__(self, width = 3, height = None, board = None, difficulty = None, seed = None):
         # type: (int, Optional[int], Optional[Iterable[Iterable[Optional[int]]]], Optional[float], int) -> None
         """
         Initializes a Sudoku board
@@ -192,7 +192,7 @@ class Sudoku:
         :param height: Optional integer representing the height of the Sudoku grid. If not provided, defaults to the value of `width`.
         :param board: Optional iterable for a the initial state of the Sudoku board.
         :param difficulty: Optional float representing the difficulty level of the Sudoku puzzle. If provided, sets the difficulty level based on the number of empty cells. Defaults to None.
-        :param seed: Integer representing the seed for the random number generator used to generate the board. Defaults to a random seed within the system's maximum size.
+        :param seed: Integer representing the seed for the random number generator used to generate the board. Defaults to a runtime-generated random seed within the system's maximum size.
 
         :raises AssertionError: If the width, height, or size of the board is invalid.
         """
@@ -203,6 +203,10 @@ class Sudoku:
         assert self.width > 0, 'Width cannot be less than 1'
         assert self.height > 0, 'Height cannot be less than 1'
         assert self.size > 1, 'Board size cannot be 1 x 1'
+
+        if seed is None:
+            # Generate a fresh random seed every time this is called unless the user explicitly provides it
+            seed = randrange(sys.maxsize)
 
         if difficulty is not None:
             self.__difficulty = difficulty
@@ -390,7 +394,7 @@ Difficulty: {}
 class DiagonalSudoku(Sudoku):
     __difficulty = None # type: float
 
-    def __init__(self, size = 3, board = None, difficulty = None, seed = randrange(sys.maxsize)):
+    def __init__(self, size = 3, board = None, difficulty = None, seed = None):
         # type: (int, Optional[Iterable[Iterable[Optional[int]]]], Optional[float], int) -> None
         self.width = size
         self.height = size
@@ -402,6 +406,10 @@ class DiagonalSudoku(Sudoku):
         assert self.width > 0, 'Width cannot be less than 1'
         assert self.height > 0, 'Height cannot be less than 1'
         assert self.size > 1, 'Board size cannot be 1 x 1'
+
+        if seed is None:
+            # Generate a fresh random seed every time this is called unless the user explicitly provides it
+            seed = randrange(sys.maxsize)
 
         if difficulty is not None:
             self.__difficulty = difficulty
